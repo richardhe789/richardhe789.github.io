@@ -18,16 +18,11 @@ body{
 
 a{
     text-decoration:none;
-    color:#000000;
+    color:#0000;
 }
 
 a:hover{
     color:red;
-}
-
-
-a:visited{
-    color:black;
 }
 
 .container{
@@ -45,6 +40,10 @@ a:visited{
 .button:hover{
     background:red;
     color:#fff;
+}
+
+.clr{
+    clear:both;
 }
 
 .box-1{
@@ -141,3 +140,43 @@ a:visited{
 
 /* check out flexbox tutorial later */
 
+#main-block{
+    float:left;
+    width:70%;
+    padding:15px;
+    box-sizing: border-box;
+}
+
+#sidebar{
+    float:right;
+    width:30%;
+    background-color:#333;
+    color:#fff;
+    padding:15px;
+    box-sizing: border-box;
+}
+
+.p-box{
+    width:800px;
+    height:500px;
+    border:1px solid #000;
+    margin-top:30px;
+    position:relative;
+}
+
+.p-box h1{
+    position:absolute;
+    top:100px;
+    left:200px
+}
+
+.p-box h2{
+    position:absolute;
+    bottom:40px;
+    right:100px;
+}
+
+.fix-me{
+    position:fixed;
+    top:100px;
+}
