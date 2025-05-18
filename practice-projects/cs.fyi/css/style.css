@@ -3,7 +3,7 @@ body {
   font-family:
     "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
     Arial, sans-serif;
-  overflow: hidden;
+  overflow: auto;
   /* margin-left:20%; */
   /* margin-right:20%; */
 }
@@ -57,19 +57,23 @@ body {
 }
 
 #main-footer {
-  background-color: red;
   color: rgba(170, 167, 167, 0.942);
+  min-width: 660px;
   text-align: center;
-  margin-top: 20px;
   padding: 20px;
+  position: absolute;
+  bottom: 0;
+
+  /* if the height is higher than the height of the body, then stick the footer to the bottom (absolute) */
 }
 
 #main-container {
-  width: 100%;
+  /* width: 100%; */
   max-width: 700px;
   /* margin-top: 50px; */
   margin-left: auto;
   margin-right: auto;
+  /* by setting the margins to auto it creates the fixed center width and ONLY CHANGING MARGINS */
 }
 
 @media (max-width: 620px) {
@@ -83,5 +87,11 @@ body {
 @media (max-width: 375px) {
   #main-navbar a {
     font-size: 15px;
+  }
+}
+
+@media (max-height: 682px) {
+  #main-footer {
+    position: relative;
   }
 }

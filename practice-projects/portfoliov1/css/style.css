@@ -1,0 +1,62 @@
+body {
+  font-family:
+    "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans",
+    Arial, sans-serif;
+  background-color: #435a7d;
+  color: white;
+  margin-left: 10%;
+  margin-right: 10%;
+}
+
+.title h1 {
+  font-size: 40px;
+  margin-top: 5%;
+  float: left;
+  width: 85%;
+}
+
+.title img {
+  width: 5%;
+  height: 5%;
+  float: right;
+  margin-right: 0;
+  margin-top: 6%;
+  margin-bottom: 8%;
+}
+
+.subtitle {
+  font-size: 14px;
+  margin-left: 10%;
+  margin-top: 5%;
+}
+
+#beginning {
+  margin-bottom: 40%;
+}
+
+.image1 img {
+  border: 5px solid black;
+  width: 30%;
+  height: 30%;
+  margin-top: 5%;
+
+  float: left;
+}
+.intro {
+  float: right;
+  width: 60%;
+  margin-top: 2%;
+}
+.intro h1 {
+  font-size: 16px;
+}
+
+.skills h1 {
+  text-align: center;
+}
+
+.skills img {
+  width: 10%;
+  height: 10%;
+  margin: 5px;
+}
