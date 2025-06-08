@@ -15,11 +15,11 @@ body {
   font-size: 40px;
   margin-top: 5%;
   float: left;
-  width: 50%;
+  width: 70%;
   margin-left: 15px;
 }
 .title #socials {
-  width: 40%;
+  width: 25%;
   float: right;
   margin-top: 5%;
 }
@@ -42,9 +42,6 @@ body {
   margin-bottom: 15%;
 }
 
-/* #middle {
-} */
-
 .image1 img {
   border: 5px solid black;
   width: 30%;
@@ -63,7 +60,7 @@ body {
 }
 
 .skills h1 {
-  text-align: center;
+  margin-left: 15px;
 }
 
 .skills img {
@@ -74,8 +71,9 @@ body {
 
 .blog h1 {
   clear: both;
-  text-align: center;
+  /* text-align: center; */
   margin-top: 25%;
+  margin-left: 15px;
 }
 
 .blog button {
@@ -87,7 +85,7 @@ body {
   background-color: rgb(209, 90, 11);
   width: 200px;
   height: 240px;
-  float: left;
+  /* float: left; */
   margin: 10px;
   text-align: left;
 }
@@ -136,14 +134,22 @@ body {
   /* margin-top: -2%; */
   /* margin: auto; */
 }
-
-.blog p {
-  clear: both;
+.pages {
   text-align: center;
+  margin-top: 5%;
+  font-style: italic;
 }
 
-.blog:after {
-  content: "";
-  display: table;
-  clear: both;
+.pages span {
+  padding: 10px;
+}
+.pages a {
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+}
+
+.pages a:hover {
+  color: rgb(238, 130, 57);
+  font-weight: bold;
 }
