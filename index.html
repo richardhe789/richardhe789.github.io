@@ -1,14 +1,40 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!--
+      Basic document setup:
+      - charset makes sure text characters display correctly
+      - viewport helps the layout scale properly on phones and tablets
+      - the stylesheet link loads all visual styling from css/style.css
+    -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portfolio</title>
     <link rel="stylesheet" type="text/css" href="css/style.css" />
   </head>
   <body>
+    <!--
+      page-shell acts like a centered wrapper for the whole page.
+      Instead of styling every section separately with page width rules,
+      this container keeps the full layout consistent.
+    -->
     <div class="page-shell">
+      <!--
+        Hero section:
+        This is the top section users see first.
+        It combines navigation, introduction text, call-to-action buttons,
+        social links, and a profile card.
+
+        The class "reveal" is used by JavaScript.
+        JS adds the class "visible" when this section enters the viewport,
+        which triggers the fade/slide animation defined in CSS.
+      -->
       <header class="hero reveal">
+        <!--
+          Top navigation:
+          The links point to section IDs on the same page.
+          Example: href="#about" scrolls to <section id="about">.
+        -->
         <nav class="topbar">
           <p class="brand">Richard He</p>
           <div class="topbar-links">
@@ -19,6 +45,7 @@
         </nav>
 
         <div class="hero-content">
+          <!-- Left side of the hero: main intro text and actions -->
           <section class="hero-text">
             <p class="eyebrow">First-Year Student at the University of Virginia</p>
             <h1>Building a strong foundation in HTML, CSS, and JavaScript.</h1>
@@ -29,10 +56,15 @@
             </p>
 
             <div class="hero-actions">
+              <!--
+                Primary button jumps to the blog/work section.
+                Secondary button uses mailto so clicking it opens the user's email app.
+              -->
               <a class="primary-button" href="#blog">View My Work</a>
               <a class="secondary-button" href="mailto:richardhe789@gmail.com">Contact Me</a>
             </div>
 
+            <!-- Social icons provide quick access to outside profiles -->
             <div class="socials" aria-label="Social links">
               <a href="https://linkedin.com/in/richard-he07" target="_blank" rel="noreferrer">
                 <img src="images/LinkedIn.svg" alt="LinkedIn" />
@@ -46,6 +78,11 @@
             </div>
           </section>
 
+          <!--
+            Right side of the hero:
+            This card gives the page a stronger visual balance by pairing
+            text content with an image and short summary.
+          -->
           <section class="hero-card">
             <img src="images/ProfilePicture.jpg" alt="Portrait of Richard He" />
             <div class="hero-card-details">
@@ -60,7 +97,12 @@
         </div>
       </header>
 
+      <!--
+        Main content contains the major sections of the portfolio.
+        Each section has an id so navigation links can scroll to it.
+      -->
       <main>
+        <!-- About section explains the purpose of the site and learning goals -->
         <section class="about section-card reveal" id="about">
           <div class="section-heading">
             <p class="section-tag">About Me</p>
@@ -82,6 +124,11 @@
           </div>
         </section>
 
+        <!--
+          Skills section:
+          Each skill is wrapped in a .skill-item card.
+          That makes it easier to style every icon + label the same way.
+        -->
         <section class="skills section-card reveal" id="skills">
           <div class="section-heading">
             <p class="section-tag">Tech Stack</p>
@@ -89,6 +136,7 @@
           </div>
 
           <div class="skills-grid">
+            <!-- Each card contains an icon image and a text label -->
             <div class="skill-item"><img src="images/CS.svg" alt="Computer Science" /><span>Computer Science</span></div>
             <div class="skill-item"><img src="images/CSS.svg" alt="CSS" /><span>CSS</span></div>
             <div class="skill-item"><img src="images/HTML.svg" alt="HTML" /><span>HTML</span></div>
@@ -99,6 +147,11 @@
           </div>
         </section>
 
+        <!--
+          Blog/project card section:
+          The cards are links, so the entire card is clickable.
+          This is often better for usability than only making the text clickable.
+        -->
         <section class="blog reveal" id="blog">
           <div class="section-heading blog-heading">
             <p class="section-tag">Featured Posts</p>
@@ -106,6 +159,7 @@
           </div>
 
           <div class="blog-grid">
+            <!-- Card 1 -->
             <a class="blog-card" href="https://github.com" target="_blank" rel="noreferrer">
               <img src="images/article1.jpg" alt="Article preview" />
               <div class="blog-card-content">
@@ -119,6 +173,7 @@
               </div>
             </a>
 
+            <!-- Card 2 -->
             <a class="blog-card" href="https://github.com" target="_blank" rel="noreferrer">
               <img src="images/article1.jpg" alt="Article preview" />
               <div class="blog-card-content">
@@ -132,6 +187,7 @@
               </div>
             </a>
 
+            <!-- Card 3 -->
             <a class="blog-card" href="https://github.com" target="_blank" rel="noreferrer">
               <img src="images/article1.jpg" alt="Article preview" />
               <div class="blog-card-content">
@@ -148,11 +204,13 @@
         </section>
       </main>
 
+      <!-- Simple footer for copyright / site ownership text -->
       <footer class="footer reveal">
         <p>Richard He, 2026 &copy;</p>
       </footer>
     </div>
 
+    <!-- JavaScript is loaded at the end so the HTML is already on the page before the script runs -->
     <script src="js/index.js"></script>
   </body>
 </html>

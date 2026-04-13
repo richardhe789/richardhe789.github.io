@@ -1,3 +1,9 @@
+/*
+  CSS custom properties (variables):
+  These let you define important colors and reusable values once,
+  then reference them throughout the stylesheet with var(--name).
+  This makes future design changes much easier.
+*/
 :root {
   --bg-color: #0f172a;
   --panel-color: rgba(15, 23, 42, 0.75);
@@ -9,14 +15,25 @@
   --card-shadow: 0 20px 45px rgba(2, 8, 23, 0.35);
 }
 
+/*
+  box-sizing: border-box changes how width/height are calculated.
+  With this rule, padding and border stay inside the element's width,
+  which makes layouts much easier to control.
+*/
 * {
   box-sizing: border-box;
 }
 
+/* Smooth scrolling makes anchor link jumps feel more polished */
 html {
   scroll-behavior: smooth;
 }
 
+/*
+  body styles apply the base font, page background, and text color.
+  The layered background combines a radial gradient and linear gradient
+  to make the page feel less flat.
+*/
 body {
   margin: 0;
   font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans", Arial, sans-serif;
@@ -26,22 +43,33 @@ body {
   color: var(--text-color);
 }
 
+/* Remove default link colors/underlines so links inherit the design system */
 a {
   color: inherit;
   text-decoration: none;
 }
 
+/* Prevent images from overflowing their containers */
 img {
   display: block;
   max-width: 100%;
 }
 
+/*
+  Main page wrapper:
+  - min() helps the page stay responsive
+  - margin: 0 auto centers the layout horizontally
+*/
 .page-shell {
   width: min(1120px, calc(100% - 32px));
   margin: 0 auto;
   padding: 32px 0 56px;
 }
 
+/*
+  Shared card/panel styling used by multiple sections.
+  This creates consistency across the UI.
+*/
 .hero,
 .section-card,
 .footer {
@@ -52,10 +80,12 @@ img {
   backdrop-filter: blur(10px);
 }
 
+/* Extra inner spacing for the hero section */
 .hero {
   padding: 28px;
 }
 
+/* Flexbox is used to place the brand on one side and nav links on the other */
 .topbar {
   display: flex;
   align-items: center;
@@ -64,6 +94,7 @@ img {
   margin-bottom: 48px;
 }
 
+/* Small uppercase brand text helps create a portfolio header identity */
 .brand {
   margin: 0;
   font-size: 1.1rem;
@@ -72,22 +103,32 @@ img {
   text-transform: uppercase;
 }
 
+/* Navigation links are laid out in a horizontal row with spacing */
 .topbar-links {
   display: flex;
   gap: 20px;
   flex-wrap: wrap;
 }
 
+/* Default nav link style is more muted until hovered or active */
 .topbar-links a {
   color: var(--muted-text);
   transition: color 0.2s ease;
 }
 
+/*
+  .active is added by JavaScript based on scroll position.
+  This helps show users which section they are currently viewing.
+*/
 .topbar-links a:hover,
 .topbar-links a.active {
   color: white;
 }
 
+/*
+  CSS Grid is used here to place intro text and profile card side by side.
+  The first column is slightly wider than the second.
+*/
 .hero-content {
   display: grid;
   grid-template-columns: 1.3fr 0.9fr;
@@ -95,6 +136,7 @@ img {
   align-items: center;
 }
 
+/* Shared small heading styles used across multiple sections */
 .eyebrow,
 .section-tag,
 .card-label,
@@ -107,12 +149,14 @@ img {
   text-transform: uppercase;
 }
 
+/* clamp() lets the heading scale between small and large screen sizes */
 .hero-text h1 {
   margin: 0;
   font-size: clamp(2.3rem, 5vw, 4.4rem);
   line-height: 1.05;
 }
 
+/* Supporting paragraph text is lighter and more spread out for readability */
 .hero-description {
   margin: 20px 0 0;
   max-width: 620px;
@@ -121,6 +165,7 @@ img {
   line-height: 1.8;
 }
 
+/* Button row uses flex so the buttons wrap on smaller screens */
 .hero-actions {
   display: flex;
   gap: 14px;
@@ -128,6 +173,11 @@ img {
   margin-top: 28px;
 }
 
+/*
+  Shared button structure.
+  inline-flex centers button text vertically and horizontally.
+  A large border-radius creates the rounded "pill" look.
+*/
 .primary-button,
 .secondary-button {
   display: inline-flex;
@@ -143,27 +193,35 @@ img {
     border-color 0.2s ease;
 }
 
+/* Filled button for the main action */
 .primary-button {
   background: var(--accent);
   color: #082f49;
 }
 
+/* Outlined button for the secondary action */
 .secondary-button {
   border: 1px solid var(--panel-border);
   color: white;
 }
 
+/* Subtle lift on hover adds feedback without being distracting */
 .primary-button:hover,
 .secondary-button:hover {
   transform: translateY(-2px);
 }
 
+/* Social icons are grouped in a row under the hero text */
 .socials {
   display: flex;
   gap: 14px;
   margin-top: 28px;
 }
 
+/*
+  Each social link is turned into a small card-like icon button.
+  width and height being equal creates a square.
+*/
 .socials a {
   display: inline-flex;
   align-items: center;
@@ -176,16 +234,19 @@ img {
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
+/* Hover effect makes icons feel interactive */
 .socials a:hover {
   transform: translateY(-3px);
   border-color: rgba(56, 189, 248, 0.7);
 }
 
+/* Keep icons a consistent size regardless of original image size */
 .socials img {
   width: 24px;
   height: 24px;
 }
 
+/* Right-side hero card that contains the portrait and supporting text */
 .hero-card {
   padding: 20px;
   border-radius: 22px;
@@ -193,6 +254,10 @@ img {
   border: 1px solid var(--panel-border);
 }
 
+/*
+  aspect-ratio keeps the profile image square.
+  object-fit: cover ensures the image fills the space nicely.
+*/
 .hero-card img {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -205,30 +270,35 @@ img {
   margin: 0 0 10px;
 }
 
+/* Targets the last paragraph inside the hero card */
 .hero-card p:last-child {
   margin: 0;
   color: var(--muted-text);
   line-height: 1.7;
 }
 
+/* Main content sections are stacked vertically with consistent spacing */
 main {
   display: grid;
   gap: 28px;
   margin-top: 28px;
 }
 
+/* Shared padding for standard content panels */
 .section-card,
 .blog,
 .footer {
   padding: 28px;
 }
 
+/* Shared section heading size */
 .section-heading h2,
 .blog-heading h2 {
   margin: 0;
   font-size: clamp(1.6rem, 3vw, 2.5rem);
 }
 
+/* Two-column layout for the About section text */
 .about-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -236,12 +306,17 @@ main {
   margin-top: 24px;
 }
 
+/* Softer paragraph styling for long reading text */
 .about-grid p {
   margin: 0;
   color: var(--muted-text);
   line-height: 1.9;
 }
 
+/*
+  auto-fit creates as many columns as will fit.
+  minmax(130px, 1fr) keeps cards from becoming too small.
+*/
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -249,6 +324,7 @@ main {
   margin-top: 24px;
 }
 
+/* Individual skill cards */
 .skill-item {
   display: flex;
   flex-direction: column;
@@ -263,34 +339,40 @@ main {
   transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
 
+/* Hover feedback on skill cards */
 .skill-item:hover {
   transform: translateY(-6px);
   border-color: rgba(56, 189, 248, 0.7);
   background: rgba(30, 41, 59, 0.95);
 }
 
+/* Uniform icon sizing inside skill cards */
 .skill-item img {
   width: 48px;
   height: 48px;
 }
 
+/* Caption text below each skill icon */
 .skill-item span {
   color: var(--muted-text);
   font-size: 0.95rem;
   text-align: center;
 }
 
+/* Blog section uses grid to stack heading and cards */
 .blog {
   display: grid;
   gap: 24px;
 }
 
+/* Three-column layout for blog cards on larger screens */
 .blog-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
+/* Entire blog card is clickable because the anchor wraps all content */
 .blog-card {
   overflow: hidden;
   border-radius: 20px;
@@ -299,18 +381,21 @@ main {
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+/* More noticeable hover effect for content cards */
 .blog-card:hover {
   transform: translateY(-8px);
   border-color: rgba(56, 189, 248, 0.6);
   box-shadow: 0 22px 40px rgba(2, 8, 23, 0.28);
 }
 
+/* Fixed image height keeps all cards visually consistent */
 .blog-card img {
   width: 100%;
   height: 180px;
   object-fit: cover;
 }
 
+/* Inner spacing for the text area of each card */
 .blog-card-content {
   padding: 20px;
 }
@@ -321,34 +406,48 @@ main {
   line-height: 1.4;
 }
 
+/* Supporting card text */
 .blog-card-content p {
   margin: 0 0 18px;
   color: var(--muted-text);
   line-height: 1.7;
 }
 
+/* Date text at the bottom of each card */
 .blog-card-content span {
   color: #cbd5e1;
   font-size: 0.92rem;
 }
 
+/* Footer is intentionally subtle and centered */
 .footer {
   margin-top: 28px;
   text-align: center;
   color: var(--muted-text);
 }
 
+/*
+  Reveal animation setup:
+  Elements start slightly lower and transparent.
+  JavaScript later adds .visible to animate them into place.
+*/
 .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
+/* End state for the reveal animation */
 .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
+/*
+  Tablet breakpoint:
+  Complex multi-column areas collapse into one column,
+  making the layout easier to read on narrower screens.
+*/
 @media (max-width: 900px) {
   .hero-content,
   .about-grid,
@@ -362,6 +461,10 @@ main {
   }
 }
 
+/*
+  Mobile breakpoint:
+  Reduces padding and makes buttons full-width for easier tapping.
+*/
 @media (max-width: 640px) {
   .page-shell {
     width: min(100% - 20px, 1120px);
