@@ -24,8 +24,8 @@
       <!--
         Hero section:
         This is the top section users see first.
-        It combines navigation, introduction text, call-to-action buttons,
-        social links, and a profile card.
+        It combines navigation, call-to-action buttons, social links,
+        and a profile photo.
 
         The class "reveal" is used by JavaScript.
         JS adds the class "visible" when this section enters the viewport,
@@ -38,7 +38,7 @@
           Example: href="#about" scrolls to <section id="about">.
         -->
         <nav class="topbar">
-          <p class="brand">Richard He</p>
+          <h1 class="brand">Richard He</h1>
           <div class="topbar-links">
             <a href="#about">About</a>
             <a href="#experience">Experience</a>
@@ -48,15 +48,9 @@
         </nav>
 
         <div class="hero-content">
-          <!-- Left side of the hero: main intro text and actions -->
+          <!-- Left side of the hero: degree, actions, and social links -->
           <section class="hero-text">
             <p class="eyebrow">B.A. in Computer Science and Mathematics, University of Virginia</p>
-            <h1>Building a strong foundation in HTML, CSS, and JavaScript.</h1>
-            <p class="hero-description">
-              I’m learning front-end development by creating projects, improving my
-              design sense, and practicing how to turn simple ideas into clean,
-              responsive interfaces.
-            </p>
 
             <div class="hero-actions">
               <!--
@@ -83,19 +77,10 @@
 
           <!--
             Right side of the hero:
-            This card gives the page a stronger visual balance by pairing
-            text content with an image and short summary.
+            This card gives the page a stronger visual balance with a photo.
           -->
           <section class="hero-card">
             <img src="images/ProfilePicture.jpg" alt="Portrait of Richard He" />
-            <div class="hero-card-details">
-              <p class="card-label">Currently focused on</p>
-              <h2>Learning by building</h2>
-              <p>
-                Practicing layout, styling, accessibility basics, and interactivity
-                through portfolio and blog-style projects.
-              </p>
-            </div>
           </section>
         </div>
       </header>
@@ -105,25 +90,10 @@
         Each section has an id so navigation links can scroll to it.
       -->
       <main>
-        <!-- About section explains the purpose of the site and learning goals -->
+        <!-- About section holds education -->
         <section class="about section-card reveal" id="about">
           <div class="section-heading">
-            <p class="section-tag">About Me</p>
-            <h2>A cleaner portfolio layout with clearer content hierarchy.</h2>
-          </div>
-
-          <div class="about-grid">
-            <p>
-              I’m using this site as a space to document my progress while learning
-              the fundamentals of web development. My goal is to get comfortable with
-              writing semantic HTML, improving page layouts with CSS, and adding small
-              interactive touches with vanilla JavaScript.
-            </p>
-            <p>
-              Right now, I’m focused on building projects that feel more polished,
-              readable, and intentional. Each update helps me better understand how
-              structure, spacing, typography, and color all work together in a real UI.
-            </p>
+            <h2>About Me</h2>
           </div>
 
           <div class="resume-entry">
@@ -180,8 +150,7 @@
         -->
         <section class="skills section-card reveal" id="skills">
           <div class="section-heading">
-            <p class="section-tag">Tech Stack</p>
-            <h2>Tools and languages I’m practicing with.</h2>
+            <h2>Tech Stack</h2>
           </div>
 
           <div class="skills-grid">
@@ -212,8 +181,7 @@
         -->
         <section class="blog reveal" id="projects">
           <div class="section-heading blog-heading">
-            <p class="section-tag">Projects</p>
-            <h2>Ideas and projects I want to keep exploring.</h2>
+            <h2>Projects</h2>
           </div>
 
           <div class="blog-grid">

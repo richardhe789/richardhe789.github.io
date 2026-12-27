@@ -26,8 +26,8 @@ The body content is wrapped in `.page-shell`, which keeps the layout centered.
 
 Main sections:
 
-- `.hero` — top intro section with navigation, heading, buttons, social links, and image card
-- `#about` — short introduction, learning focus, and education
+- `.hero` — top intro section with navigation, name, buttons, social links, and image card
+- `#about` — education
 - `#experience` — one entry per role
 - `#skills` — grid of skill cards and the full skill list
 - `#projects` — grid of project cards

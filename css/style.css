@@ -138,8 +138,6 @@ img {
 
 /* Shared small heading styles used across multiple sections */
 .eyebrow,
-.section-tag,
-.card-label,
 .blog-category {
   margin: 0 0 12px;
   color: var(--accent);
@@ -147,22 +145,6 @@ img {
   font-weight: bold;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-}
-
-/* clamp() lets the heading scale between small and large screen sizes */
-.hero-text h1 {
-  margin: 0;
-  font-size: clamp(2.3rem, 5vw, 4.4rem);
-  line-height: 1.05;
-}
-
-/* Supporting paragraph text is lighter and more spread out for readability */
-.hero-description {
-  margin: 20px 0 0;
-  max-width: 620px;
-  color: var(--muted-text);
-  font-size: 1rem;
-  line-height: 1.8;
 }
 
 /* Button row uses flex so the buttons wrap on smaller screens */
@@ -263,18 +245,6 @@ img {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 18px;
-  margin-bottom: 20px;
-}
-
-.hero-card h2 {
-  margin: 0 0 10px;
-}
-
-/* Targets the last paragraph inside the hero card */
-.hero-card p:last-child {
-  margin: 0;
-  color: var(--muted-text);
-  line-height: 1.7;
 }
 
 /* Main content sections are stacked vertically with consistent spacing */
@@ -296,21 +266,6 @@ main {
 .blog-heading h2 {
   margin: 0;
   font-size: clamp(1.6rem, 3vw, 2.5rem);
-}
-
-/* Two-column layout for the About section text */
-.about-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 24px;
-}
-
-/* Softer paragraph styling for long reading text */
-.about-grid p {
-  margin: 0;
-  color: var(--muted-text);
-  line-height: 1.9;
 }
 
 /*
@@ -489,7 +444,6 @@ a.blog-card:hover {
 */
 @media (max-width: 900px) {
   .hero-content,
-  .about-grid,
   .blog-grid {
     grid-template-columns: 1fr;
   }
