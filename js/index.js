@@ -60,6 +60,13 @@ function updateActiveLink() {
     }
   });
 
+  // The last section can be too short to ever reach the top of a tall screen,
+  // so treat it as active once the page is scrolled to the bottom.
+  const pageBottom = document.documentElement.scrollHeight - 2;
+  if (window.scrollY + window.innerHeight >= pageBottom) {
+    currentSectionId = sections[sections.length - 1].id;
+  }
+
   navLinks.forEach(function (link) {
     // Build a string like "#about" or "#skills" and compare it to the link href.
     const isActive = link.getAttribute("href") === "#" + currentSectionId;
