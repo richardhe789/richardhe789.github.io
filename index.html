@@ -9,7 +9,7 @@
     -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
+    <title>Richard He</title>
     <link rel="stylesheet" type="text/css" href="css/style.css" />
   </head>
   <body>
@@ -39,15 +39,16 @@
           <p class="brand">Richard He</p>
           <div class="topbar-links">
             <a href="#about">About</a>
+            <a href="#experience">Experience</a>
             <a href="#skills">Skills</a>
-            <a href="#blog">Blog</a>
+            <a href="#projects">Projects</a>
           </div>
         </nav>
 
         <div class="hero-content">
           <!-- Left side of the hero: main intro text and actions -->
           <section class="hero-text">
-            <p class="eyebrow">First-Year Student at the University of Virginia</p>
+            <p class="eyebrow">B.A. in Computer Science and Mathematics, University of Virginia</p>
             <h1>Building a strong foundation in HTML, CSS, and JavaScript.</h1>
             <p class="hero-description">
               I’m learning front-end development by creating projects, improving my
@@ -57,16 +58,16 @@
 
             <div class="hero-actions">
               <!--
-                Primary button jumps to the blog/work section.
+                Primary button jumps to the projects section.
                 Secondary button uses mailto so clicking it opens the user's email app.
               -->
-              <a class="primary-button" href="#blog">View My Work</a>
+              <a class="primary-button" href="#projects">View My Work</a>
               <a class="secondary-button" href="mailto:richardhe789@gmail.com">Contact Me</a>
             </div>
 
             <!-- Social icons provide quick access to outside profiles -->
             <div class="socials" aria-label="Social links">
-              <a href="https://linkedin.com/in/richard-he07" target="_blank" rel="noreferrer">
+              <a href="https://linkedin.com/in/richardhe07" target="_blank" rel="noreferrer">
                 <img src="images/LinkedIn.svg" alt="LinkedIn" />
               </a>
               <a href="https://github.com/richardhe789" target="_blank" rel="noreferrer">
@@ -122,6 +123,52 @@
               structure, spacing, typography, and color all work together in a real UI.
             </p>
           </div>
+
+          <div class="resume-entry">
+            <h3>University of Virginia</h3>
+            <p class="resume-meta">B.A. in Computer Science and Mathematics | Charlottesville, VA | August 2025 – Present</p>
+            <p>
+              Relevant Coursework: Data Structures &amp; Algorithms, Discrete Math &amp; Theory,
+              Computer Systems &amp; Organization, Software Development Essentials,
+              Introduction to Probability
+            </p>
+          </div>
+        </section>
+
+        <!-- Experience section: one .resume-entry per role -->
+        <section class="experience section-card reveal" id="experience">
+          <div class="section-heading">
+            <h2>Experience</h2>
+          </div>
+
+          <div class="resume-entry">
+            <h3>Lending and Automation Intern</h3>
+            <p class="resume-meta">Navy Federal Credit Union | Vienna, Virginia | June 2026 – August 2026</p>
+            <ul>
+              <li>Partnered with 5+ stakeholders to design an AI-powered document validation solution for Consumer Lending, projected to save 600+ hours of manual review and $35,000+ in extraneous funding</li>
+              <li>Engineered LLM prompts (few-shot examples, strict output-format constraints) to extract, classify, and validate loan-document fields, testing across edge cases for consistent, parseable output</li>
+            </ul>
+          </div>
+
+          <div class="resume-entry">
+            <h3>Research Assistant</h3>
+            <p class="resume-meta">UVA Live Robotics Lab | Charlottesville, Virginia | August 2026 – Present</p>
+            <ul>
+              <li>Assisted Professor Yen-Ling Kuo on Moving Out, a human–AI collaboration simulation for studying spoken coordination during joint physical tasks</li>
+              <li>Built a Python pipeline aligning dual-microphone recordings with video-tracked trajectories, with ASR transcription, speaker attribution, and LLM-based labeling of player utterances</li>
+              <li>Developed a web labeling and metrics interface to correct annotations and compute accuracy/F1 and WER against model baselines</li>
+            </ul>
+          </div>
+
+          <div class="resume-entry">
+            <h3>Student Developer</h3>
+            <p class="resume-meta">theCourseForum | Charlottesville, Virginia | August 2026 – Present</p>
+            <ul>
+              <li>Ship full-stack features (Django REST, PostgreSQL, React) and infrastructure for UVA’s course review site (3k+ monthly users), working in a CI-driven, Terraform/AWS ECS codebase</li>
+              <li>Built tCF-data, a pipeline that scrapes UVA’s class search daily via GitHub Actions and commits versioned snapshots (9.7k+ Fall 2026 sections); added a scheduled ECS task to load them into production, decoupling the site from the upstream source</li>
+              <li>Developed a Wordle-inspired course-guessing game using Django, PostgreSQL, and JavaScript</li>
+            </ul>
+          </div>
         </section>
 
         <!--
@@ -145,61 +192,53 @@
             <div class="skill-item"><img src="images/Python-Dark.svg" alt="Python" /><span>Python</span></div>
             <div class="skill-item"><img src="images/VSCode-Dark.svg" alt="VS Code" /><span>VS Code</span></div>
           </div>
+
+          <dl class="skills-list">
+            <dt>Languages</dt>
+            <dd>Go, Python, TypeScript, JavaScript, Java, C++, C#, SQL, HTML/CSS</dd>
+            <dt>Frameworks &amp; Infra</dt>
+            <dd>Next.js, React, Node.js, Django, Supabase, PostgreSQL, AWS (ECS), Terraform, Docker, GitHub Actions</dd>
+            <dt>Developer Tools</dt>
+            <dd>GitHub, Jupyter Notebook, VS Code, PlatformIO</dd>
+          </dl>
         </section>
 
         <!--
-          Blog/project card section:
-          The cards are links, so the entire card is clickable.
-          This is often better for usability than only making the text clickable.
+          Projects section:
+          A card is a link when the project has a public page,
+          and a plain div when it does not.
         -->
-        <section class="blog reveal" id="blog">
+        <section class="blog reveal" id="projects">
           <div class="section-heading blog-heading">
-            <p class="section-tag">Featured Posts</p>
+            <p class="section-tag">Projects</p>
             <h2>Ideas and projects I want to keep exploring.</h2>
           </div>
 
           <div class="blog-grid">
-            <!-- Card 1 -->
-            <a class="blog-card" href="https://github.com" target="_blank" rel="noreferrer">
-              <img src="images/article1.jpg" alt="Article preview" />
+            <div class="blog-card">
               <div class="blog-card-content">
-                <p class="blog-category">DevOps</p>
-                <h3>Build continuous integration pipelines with GitHub</h3>
-                <p>
-                  A simple article card layout that highlights title, category, and
-                  publication date in a more modern format.
-                </p>
-                <span>June 24, 2022</span>
+                <p class="blog-category">Go, CLI, Claude Code, Codex, Cursor</p>
+                <h3>thauma</h3>
+                <ul>
+                  <li>Built an open-source Go CLI (18k+ lines) that finds AI-agent skills fitting a project, trials each on real sessions, and recommends install or ignore from measured change in token cost</li>
+                  <li>Designed the verdict engine: a per-user baseline of per-turn cost from session transcripts (log-linear fit controlling for context and prompt size), recommending a skill only when the full 95% interval shows savings</li>
+                  <li>Added multi-agent support via per-agent adapters and session-end hooks, project locking to prevent concurrent-trial races, security scanning of downloaded skills, and budgets that stop costly trials early</li>
+                </ul>
+                <span>November 2026 – Present</span>
               </div>
-            </a>
+            </div>
 
-            <!-- Card 2 -->
-            <a class="blog-card" href="https://github.com" target="_blank" rel="noreferrer">
-              <img src="images/article1.jpg" alt="Article preview" />
+            <div class="blog-card">
               <div class="blog-card-content">
-                <p class="blog-category">Front End</p>
-                <h3>Improving a portfolio with spacing, cards, and sections</h3>
-                <p>
-                  Practicing how layout, shadows, border radius, and alignment can make
-                  a page feel more intentional.
-                </p>
-                <span>July 08, 2022</span>
+                <p class="blog-category">ESP32, C++, Next.js, TypeScript, Supabase, MapLibre</p>
+                <h3>Packed</h3>
+                <ul>
+                  <li>Built ESP32 firmware to sniff ambient Wi-Fi traffic with no MAC-address storage, mapping activity to a 0–100 density score with on-device calibration and rolling-window smoothing</li>
+                  <li>Posted readings over HTTPS to a device-keyed Supabase Edge Function and built a Next.js/MapLibre campus map that polls live data and labels locations Quiet, Moderate, or Busy; wrote unit tests for status banding and stale-reading detection</li>
+                </ul>
+                <span>September 2026</span>
               </div>
-            </a>
-
-            <!-- Card 3 -->
-            <a class="blog-card" href="https://github.com" target="_blank" rel="noreferrer">
-              <img src="images/article1.jpg" alt="Article preview" />
-              <div class="blog-card-content">
-                <p class="blog-category">Learning</p>
-                <h3>What I’m learning from building with plain JavaScript</h3>
-                <p>
-                  Using small animations and hover states to understand how JavaScript
-                  and CSS work together in the browser.
-                </p>
-                <span>August 02, 2022</span>
-              </div>
-            </a>
+            </div>
           </div>
         </section>
       </main>

@@ -15,7 +15,7 @@ File structure
 - `index.html` — content and page structure
 - `css/style.css` — visual styling
 - `js/index.js` — interactive behavior
-- `images/` — icons, article images, and the profile picture
+- `images/` — icons and the profile picture
 
 How the HTML works
 ------------------
@@ -27,9 +27,10 @@ The body content is wrapped in `.page-shell`, which keeps the layout centered.
 Main sections:
 
 - `.hero` — top intro section with navigation, heading, buttons, social links, and image card
-- `#about` — short introduction and learning focus
-- `#skills` — grid of skill cards
-- `#blog` — grid of clickable article cards
+- `#about` — short introduction, learning focus, and education
+- `#experience` — one entry per role
+- `#skills` — grid of skill cards and the full skill list
+- `#projects` — grid of project cards
 - `.footer` — copyright text
 
 Navigation links use section ids like `#about` and `#skills`, so the page scrolls to those sections without loading a new page.
@@ -44,7 +45,7 @@ Main ideas used in the CSS:
 - CSS variables in `:root` store reusable colors, borders, and shadow values
 - global rules set `box-sizing`, smooth scrolling, fonts, and background gradients
 - Flexbox is used for smaller layouts like the nav, buttons, and social icons
-- CSS Grid is used for larger layouts like the hero columns, skills grid, and blog grid
+- CSS Grid is used for larger layouts like the hero columns, skills grid, and project grid
 - shared card styles create consistent panels with borders, shadows, and rounded corners
 - hover effects use `transform` to make buttons and cards feel interactive
 - media queries make the layout responsive on tablets and phones
