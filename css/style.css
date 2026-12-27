@@ -470,14 +470,14 @@ a.blog-card:hover {
   Elements start slightly lower and transparent.
   JavaScript later adds .visible to animate them into place.
 */
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
 /* End state for the reveal animation */
-.reveal.visible {
+.js .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -531,5 +531,34 @@ a.blog-card:hover {
 
   .skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Respect the system "reduce motion" setting: no smooth scroll, fades or hover lifts */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .primary-button,
+  .secondary-button,
+  .socials a,
+  .skill-item,
+  .blog-card {
+    transition: none;
+  }
+
+  .primary-button:hover,
+  .secondary-button:hover,
+  .socials a:hover,
+  .skill-item:hover,
+  a.blog-card:hover {
+    transform: none;
   }
 }

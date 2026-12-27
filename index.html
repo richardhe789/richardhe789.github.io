@@ -11,6 +11,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Richard He</title>
     <link rel="stylesheet" type="text/css" href="css/style.css" />
+    <!-- The "js" class lets CSS hide .reveal elements only when JavaScript can show them again -->
+    <script>document.documentElement.classList.add("js");</script>
   </head>
   <body>
     <!--
@@ -250,6 +252,6 @@
     </div>
 
     <!-- JavaScript is loaded at the end so the HTML is already on the page before the script runs -->
-    <script src="js/index.js"></script>
+    <script src="js/index.js" onerror="document.documentElement.classList.remove('js')"></script>
   </body>
 </html>
