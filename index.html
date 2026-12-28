@@ -1,225 +1,114 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!--
-      Basic document setup:
-      - charset makes sure text characters display correctly
-      - viewport helps the layout scale properly on phones and tablets
-      - the stylesheet link loads all visual styling from css/style.css
-    -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Richard He</title>
-    <link rel="stylesheet" type="text/css" href="css/style.css" />
-    <!-- The "js" class lets CSS hide .reveal elements only when JavaScript can show them again -->
-    <script>document.documentElement.classList.add("js");</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      // Runs before the page is drawn, so a saved dark theme never flashes white
+      try {
+        if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+      } catch {}
+    </script>
   </head>
   <body>
-    <!--
-      page-shell acts like a centered wrapper for the whole page.
-      Instead of styling every section separately with page width rules,
-      this container keeps the full layout consistent.
-    -->
-    <div class="page-shell">
-      <!--
-        Hero section:
-        This is the top section users see first.
-        It combines navigation, call-to-action buttons, social links,
-        and a profile photo.
-
-        The class "reveal" is used by JavaScript.
-        JS adds the class "visible" when this section enters the viewport,
-        which triggers the fade/slide animation defined in CSS.
-      -->
-      <header class="hero reveal">
-        <!--
-          Top navigation:
-          The links point to section IDs on the same page.
-          Example: href="#about" scrolls to <section id="about">.
-        -->
-        <nav class="topbar">
-          <h1 class="brand">Richard He</h1>
-          <div class="topbar-links">
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-          </div>
+    <header>
+      <h1>Richard He</h1>
+      <!-- js/life.js draws the name here and runs Conway's Game of Life around it -->
+      <canvas aria-hidden="true" hidden></canvas>
+      <div class="intro">
+        <p>B.A. in Computer Science and Mathematics, University of Virginia</p>
+        <nav aria-label="Contact">
+          <a href="mailto:richardhe789@gmail.com">Email</a>
+          <a href="https://linkedin.com/in/richardhe07" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/richardhe789" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
+        <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" hidden></button>
+      </div>
+    </header>
 
-        <div class="hero-content">
-          <!-- Left side of the hero: degree, actions, and social links -->
-          <section class="hero-text">
-            <p class="eyebrow">B.A. in Computer Science and Mathematics, University of Virginia</p>
+    <main>
+      <!-- To add a project or job, copy an <article> and change its text, id and
+           data-skills. js/network.js builds the buttons, the skill list and the
+           lines from these. Spell a skill the same way each time you use it.
+           The line marked "subtitle" also shows on its button. The screenshot
+           (class="shot") is optional; js/scenes.js draws the two animated ones. -->
+      <div class="network">
+        <section>
+          <h2>Projects</h2>
 
-            <div class="hero-actions">
-              <!--
-                Primary button jumps to the projects section.
-                Secondary button uses mailto so clicking it opens the user's email app.
-              -->
-              <a class="primary-button" href="#projects">View My Work</a>
-              <a class="secondary-button" href="mailto:richardhe789@gmail.com">Contact Me</a>
-            </div>
+          <article id="thauma" data-skills="Go">
+            <h3>thauma</h3>
+            <p class="place">Go, CLI, Claude Code, Codex, Cursor</p>
+            <p class="date subtitle">November 2026 – Present</p>
+            <div class="shot"><img src="images/thauma.webp" alt="thauma track running in a terminal" width="1200" height="587" /></div>
+            <ul>
+              <li>Built an open-source Go CLI (18k+ lines) that finds AI-agent skills fitting a project, trials each on real sessions, and recommends install or ignore from measured change in token cost</li>
+              <li>Designed the verdict engine: a per-user baseline of per-turn cost from session transcripts (log-linear fit controlling for context and prompt size), recommending a skill only when the full 95% interval shows savings</li>
+              <li>Added multi-agent support via per-agent adapters and session-end hooks, project locking to prevent concurrent-trial races, security scanning of downloaded skills, and budgets that stop costly trials early</li>
+            </ul>
+          </article>
 
-            <!-- Social icons provide quick access to outside profiles -->
-            <div class="socials" aria-label="Social links">
-              <a href="https://linkedin.com/in/richardhe07" target="_blank" rel="noreferrer">
-                <img src="images/LinkedIn.svg" alt="LinkedIn" />
-              </a>
-              <a href="https://github.com/richardhe789" target="_blank" rel="noreferrer">
-                <img src="images/Github-Dark.svg" alt="GitHub" />
-              </a>
-              <a href="mailto:richardhe789@gmail.com">
-                <img src="images/Gmail-Light.svg" alt="Email" />
-              </a>
-            </div>
-          </section>
-
-          <!--
-            Right side of the hero:
-            This card gives the page a stronger visual balance with a photo.
-          -->
-          <section class="hero-card">
-            <img src="images/ProfilePicture.jpg" alt="Portrait of Richard He" />
-          </section>
-        </div>
-      </header>
-
-      <!--
-        Main content contains the major sections of the portfolio.
-        Each section has an id so navigation links can scroll to it.
-      -->
-      <main>
-        <!-- About section holds education -->
-        <section class="about section-card reveal" id="about">
-          <div class="section-heading">
-            <h2>About Me</h2>
-          </div>
-
-          <div class="resume-entry">
-            <h3>University of Virginia</h3>
-            <p class="resume-meta">B.A. in Computer Science and Mathematics | Charlottesville, VA | August 2025 – Present</p>
-            <p>
-              Relevant Coursework: Data Structures &amp; Algorithms, Discrete Math &amp; Theory,
-              Computer Systems &amp; Organization, Software Development Essentials,
-              Introduction to Probability
-            </p>
-          </div>
+          <article id="packed" data-skills="C++, TypeScript, Next.js, Supabase">
+            <h3>Packed</h3>
+            <p class="place">ESP32, C++, Next.js, TypeScript, Supabase, MapLibre</p>
+            <p class="date subtitle">September 2026</p>
+            <a class="shot" href="https://github.com/richardhe789/Packed" target="_blank" rel="noreferrer"><img src="images/packed.webp" alt="Packed campus map" width="1200" height="587" /></a>
+            <ul>
+              <li>Built ESP32 firmware to sniff ambient Wi-Fi traffic with no MAC-address storage, mapping activity to a 0–100 density score with on-device calibration and rolling-window smoothing</li>
+              <li>Posted readings over HTTPS to a device-keyed Supabase Edge Function and built a Next.js/MapLibre campus map that polls live data and labels locations Quiet, Moderate, or Busy; wrote unit tests for status banding and stale-reading detection</li>
+            </ul>
+          </article>
         </section>
 
-        <!-- Experience section: one .resume-entry per role -->
-        <section class="experience section-card reveal" id="experience">
-          <div class="section-heading">
-            <h2>Experience</h2>
-          </div>
+        <section>
+          <h2>Experience</h2>
 
-          <div class="resume-entry">
-            <h3>Lending and Automation Intern</h3>
-            <p class="resume-meta">Navy Federal Credit Union | Vienna, Virginia | June 2026 – August 2026</p>
-            <ul>
-              <li>Partnered with 5+ stakeholders to design an AI-powered document validation solution for Consumer Lending, projected to save 600+ hours of manual review and $35,000+ in extraneous funding</li>
-              <li>Engineered LLM prompts (few-shot examples, strict output-format constraints) to extract, classify, and validate loan-document fields, testing across edge cases for consistent, parseable output</li>
-            </ul>
-          </div>
-
-          <div class="resume-entry">
-            <h3>Research Assistant</h3>
-            <p class="resume-meta">UVA Live Robotics Lab | Charlottesville, Virginia | August 2026 – Present</p>
-            <ul>
-              <li>Assisted Professor Yen-Ling Kuo on Moving Out, a human–AI collaboration simulation for studying spoken coordination during joint physical tasks</li>
-              <li>Built a Python pipeline aligning dual-microphone recordings with video-tracked trajectories, with ASR transcription, speaker attribution, and LLM-based labeling of player utterances</li>
-              <li>Developed a web labeling and metrics interface to correct annotations and compute accuracy/F1 and WER against model baselines</li>
-            </ul>
-          </div>
-
-          <div class="resume-entry">
+          <article id="thecourseforum" data-skills="JavaScript, React, Django, PostgreSQL, AWS ECS, Terraform, GitHub Actions">
             <h3>Student Developer</h3>
-            <p class="resume-meta">theCourseForum | Charlottesville, Virginia | August 2026 – Present</p>
+            <p class="place subtitle">theCourseForum</p>
+            <p class="date">August 2026 – Present</p>
+            <a class="shot" href="https://thecourseforum.com/" target="_blank" rel="noreferrer"><img src="images/thecourseforum.webp" alt="theCourseForum home page" width="1200" height="587" /></a>
             <ul>
               <li>Ship full-stack features (Django REST, PostgreSQL, React) and infrastructure for UVA’s course review site (3k+ monthly users), working in a CI-driven, Terraform/AWS ECS codebase</li>
               <li>Built tCF-data, a pipeline that scrapes UVA’s class search daily via GitHub Actions and commits versioned snapshots (9.7k+ Fall 2026 sections); added a scheduled ECS task to load them into production, decoupling the site from the upstream source</li>
               <li>Developed a Wordle-inspired course-guessing game using Django, PostgreSQL, and JavaScript</li>
             </ul>
-          </div>
+          </article>
+
+          <article id="robotics-lab" data-skills="Python, LLMs">
+            <h3>Research Assistant</h3>
+            <p class="place subtitle">UVA Live Robotics Lab</p>
+            <p class="date">August 2026 – Present</p>
+            <canvas class="shot scene" data-scene="carry" aria-hidden="true" hidden></canvas>
+            <ul>
+              <li>Assisted Professor Yen-Ling Kuo on Moving Out, a human–AI collaboration simulation for studying spoken coordination during joint physical tasks</li>
+              <li>Built a Python pipeline aligning dual-microphone recordings with video-tracked trajectories, with ASR transcription, speaker attribution, and LLM-based labeling of player utterances</li>
+              <li>Developed a web labeling and metrics interface to correct annotations and compute accuracy/F1 and WER against model baselines</li>
+            </ul>
+          </article>
+
+          <article id="navy-federal" data-skills="LLMs">
+            <h3>Lending and Automation Intern</h3>
+            <p class="place subtitle">Navy Federal Credit Union</p>
+            <p class="date">June 2026 – August 2026</p>
+            <canvas class="shot scene" data-scene="extract" aria-hidden="true" hidden></canvas>
+            <ul>
+              <li>Partnered with 5+ stakeholders to design an AI-powered document validation solution for Consumer Lending, projected to save 600+ hours of manual review and $35,000+ in extraneous funding</li>
+              <li>Engineered LLM prompts (few-shot examples, strict output-format constraints) to extract, classify, and validate loan-document fields, testing across edge cases for consistent, parseable output</li>
+            </ul>
+          </article>
         </section>
+      </div>
 
-        <!--
-          Skills section:
-          Each skill is wrapped in a .skill-item card.
-          That makes it easier to style every icon + label the same way.
-        -->
-        <section class="skills section-card reveal" id="skills">
-          <div class="section-heading">
-            <h2>Tech Stack</h2>
-          </div>
-
-          <div class="skills-grid">
-            <!-- Each card contains an icon image and a text label -->
-            <div class="skill-item"><img src="images/CS.svg" alt="C#" /><span>C#</span></div>
-            <div class="skill-item"><img src="images/CSS.svg" alt="CSS" /><span>CSS</span></div>
-            <div class="skill-item"><img src="images/HTML.svg" alt="HTML" /><span>HTML</span></div>
-            <div class="skill-item"><img src="images/JavaScript.svg" alt="JavaScript" /><span>JavaScript</span></div>
-            <div class="skill-item"><img src="images/Java-Dark.svg" alt="Java" /><span>Java</span></div>
-            <div class="skill-item"><img src="images/Python-Dark.svg" alt="Python" /><span>Python</span></div>
-            <div class="skill-item"><img src="images/VSCode-Dark.svg" alt="VS Code" /><span>VS Code</span></div>
-          </div>
-
-          <dl class="skills-list">
-            <dt>Languages</dt>
-            <dd>Go, Python, TypeScript, JavaScript, Java, C++, C#, SQL, HTML/CSS</dd>
-            <dt>Frameworks &amp; Infra</dt>
-            <dd>Next.js, React, Node.js, Django, Supabase, PostgreSQL, AWS (ECS), Terraform, Docker, GitHub Actions</dd>
-            <dt>Developer Tools</dt>
-            <dd>GitHub, Jupyter Notebook, VS Code, PlatformIO</dd>
-          </dl>
-        </section>
-
-        <!--
-          Projects section:
-          A card is a link when the project has a public page,
-          and a plain div when it does not.
-        -->
-        <section class="blog reveal" id="projects">
-          <div class="section-heading blog-heading">
-            <h2>Projects</h2>
-          </div>
-
-          <div class="blog-grid">
-            <div class="blog-card">
-              <div class="blog-card-content">
-                <p class="blog-category">Go, CLI, Claude Code, Codex, Cursor</p>
-                <h3>thauma</h3>
-                <ul>
-                  <li>Built an open-source Go CLI (18k+ lines) that finds AI-agent skills fitting a project, trials each on real sessions, and recommends install or ignore from measured change in token cost</li>
-                  <li>Designed the verdict engine: a per-user baseline of per-turn cost from session transcripts (log-linear fit controlling for context and prompt size), recommending a skill only when the full 95% interval shows savings</li>
-                  <li>Added multi-agent support via per-agent adapters and session-end hooks, project locking to prevent concurrent-trial races, security scanning of downloaded skills, and budgets that stop costly trials early</li>
-                </ul>
-                <span>November 2026 – Present</span>
-              </div>
-            </div>
-
-            <div class="blog-card">
-              <div class="blog-card-content">
-                <p class="blog-category">ESP32, C++, Next.js, TypeScript, Supabase, MapLibre</p>
-                <h3>Packed</h3>
-                <ul>
-                  <li>Built ESP32 firmware to sniff ambient Wi-Fi traffic with no MAC-address storage, mapping activity to a 0–100 density score with on-device calibration and rolling-window smoothing</li>
-                  <li>Posted readings over HTTPS to a device-keyed Supabase Edge Function and built a Next.js/MapLibre campus map that polls live data and labels locations Quiet, Moderate, or Busy; wrote unit tests for status banding and stale-reading detection</li>
-                </ul>
-                <span>September 2026</span>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <!-- Simple footer for copyright / site ownership text -->
-      <footer class="footer reveal">
-        <p>Richard He, 2026 &copy;</p>
-      </footer>
-    </div>
-
-    <!-- JavaScript is loaded at the end so the HTML is already on the page before the script runs -->
-    <script src="js/index.js" onerror="document.documentElement.classList.remove('js')"></script>
+    </main>
+    <script src="js/life.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/network.js"></script>
+    <script src="js/scenes.js"></script>
   </body>
 </html>
