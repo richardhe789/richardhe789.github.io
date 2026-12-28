@@ -93,8 +93,46 @@ function drawEdges() {
     signals.push(`<path class="signal last" pathLength="1" data-i="${i}" d="${curve(item.right, item.middle, title.left - 14, title.middle)}"/>`);
   });
   edges.innerHTML = faint.join("") + signals.join("");
+  edges.querySelectorAll(".signal").forEach((line) => {
+    const stream = line.cloneNode();
+    stream.classList.replace("signal", "stream");
+    stream.removeAttribute("pathLength");
+    edges.append(stream);
+  });
   edges.getBoundingClientRect(); // so the first signals animate instead of appearing
   update();
+}
+
+// Sends one stream of squares from the skills into an item and, if that item is
+// open, on to its title
+const STREAM = 79; // length of the five squares, same as in style.css
+const SPEED = 0.3; // pixels per millisecond
+let streams = [];
+let target; // the item they are heading for
+
+function stop() {
+  streams.forEach((stream) => stream.cancel());
+  streams = [];
+}
+
+function send(i) {
+  if (still) return;
+  // Clicking an item whose stream is already on its way only adds the last part
+  const underway = target === i && streams.some((stream) => stream.playState === "running");
+  const elapsed = underway ? streams[0].currentTime : 0;
+  if (!underway) stop();
+  target = i;
+
+  const flow = (line, delay) => {
+    const length = line.getTotalLength();
+    const offsets = [{ strokeDashoffset: STREAM }, { strokeDashoffset: -length }];
+    streams.push(line.animate(offsets, { duration: (length + STREAM) / SPEED, delay }));
+  };
+  const lines = [...edges.querySelectorAll(`.stream[data-i="${i}"]`)];
+  const last = lines.pop();
+  const arrival = Math.min(...lines.map((line) => line.getTotalLength())) / SPEED; // of the first square
+  if (!underway) lines.forEach((line) => flow(line, 0));
+  if (i === open) flow(last, Math.max(0, arrival - elapsed));
 }
 
 items.forEach((item, i) => {
@@ -102,8 +140,10 @@ items.forEach((item, i) => {
     event.preventDefault();
     // Keep the part of the page on screen, so a shorter project can't pull it up
     network.style.minHeight = window.innerHeight - network.getBoundingClientRect().top + "px";
+    const changed = open !== i;
     open = i;
     update();
+    if (changed) send(i);
     // On phones the details sit below the buttons, so bring them up if they are out of view
     const title = panels[i].querySelector("h3").getBoundingClientRect();
     if (stacked.matches && title.bottom > window.innerHeight) {
@@ -114,10 +154,12 @@ items.forEach((item, i) => {
     if (event.pointerType !== "mouse") return; // taps would leave it stuck
     hovered = i;
     update();
+    send(i);
   });
   item.addEventListener("pointerleave", () => {
     hovered = null;
     update();
+    if (target !== open) stop(); // its lines are no longer lit
   });
 });
 
@@ -127,5 +169,15 @@ window.addEventListener("hashchange", () => {
   update();
 });
 
-new ResizeObserver(drawEdges).observe(network);
+// Opening a project changes the page's height but moves no lines, so only redraw
+// when they really move; redrawing would cut the stream short
+let drawn;
+const resized = new ResizeObserver(() => {
+  const size = `${network.clientWidth} ${workColumn.offsetHeight}`;
+  if (size === drawn) return;
+  drawn = size;
+  drawEdges();
+});
+resized.observe(network);
+resized.observe(workColumn);
 document.fonts.ready.then(drawEdges); // the web font can move things without resizing the network
